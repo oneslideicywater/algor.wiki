@@ -1,0 +1,40 @@
+== 一组数中，所有数都出现N次，只有一个数出现一次
+
+我们换一个角度来看，如果数组中没有x，那么数组中所有的数字都出现了3次，在二进制上，每位上1的个数肯定也能被3整除。
+
+=== Code
+
+[source,java]
+----
+public class Main {
+
+    public static void main(String[] args) {
+
+            int a[] = {5,2,3,3,2 };
+            for (int j = 0; j < a.length; j++) {
+                System.out.print(a[j]);
+            }
+            System.out.println();
+            System.out.println(findNumber(a, a.length));
+
+
+
+    }
+
+    public static int findNumber(int a[], int n) {
+        int bits[] = new int[32];
+        Arrays.fill(bits, 0);
+        int i, j;
+        for (i = 0; i < n; i++)
+            for (j = 0; j < 32; j++)
+                bits[j] += ((a[i] >> j) & 1);
+        // 如果某位上的结果不能被整除，则肯定目标数字在这一位上为
+        int result = 0;
+        for (j = 0; j < 32; j++)
+            if (bits[j] % 2 != 0)
+                result += (1 << j);
+        return result;
+    }
+}
+
+----
